@@ -7,8 +7,8 @@ import java.sql.SQLException;
 
 public class DBMSConnection {
 
-    private static final String URL_SGBD = "jdbc:postgresql://localhost:5434/";
-    private static final String USER = "postgres";
+    private static final String URL_SGBD = "jdbc:mariadb://localhost:3006";
+    private static final String USER = "root";
     private static final String PASSWORD = "admin";
     public Connection connect() throws SQLException {
 

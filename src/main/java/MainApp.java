@@ -1,7 +1,6 @@
 import menus.MenuPrincipal;
-import repositories.EmpleadosRepository;
 
-public class EmpresaApp {
+public class MainApp {
     public static void main(String[] args) {
         MenuPrincipal menuPrincipal = new MenuPrincipal();
         menuPrincipal.muestraMenu();

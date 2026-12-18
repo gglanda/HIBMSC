@@ -2,7 +2,7 @@ package dtos;
 
 import java.time.LocalDate;
 
-public class CancionesDTO {
+public class CancionDTO {
 
 
     private Integer id_cancion;
@@ -16,7 +16,7 @@ public class CancionesDTO {
         return id_cancion;
     }
 
-    public CancionesDTO setId_cancion(Integer id_cancion) {
+    public CancionDTO setId_cancion(Integer id_cancion) {
         this.id_cancion = id_cancion;
         return this;
     }
@@ -25,7 +25,7 @@ public class CancionesDTO {
         return titulo;
     }
 
-    public CancionesDTO setTitulo(String titulo) {
+    public CancionDTO setTitulo(String titulo) {
         this.titulo = titulo;
         return this;
     }
@@ -34,7 +34,7 @@ public class CancionesDTO {
         return duracion_segundos;
     }
 
-    public CancionesDTO setDuracion_segundos(int duracion_segundos) {
+    public CancionDTO setDuracion_segundos(int duracion_segundos) {
         this.duracion_segundos = duracion_segundos;
         return this;
     }
@@ -43,7 +43,7 @@ public class CancionesDTO {
         return genero;
     }
 
-    public CancionesDTO setGenero(String genero) {
+    public CancionDTO setGenero(String genero) {
         this.genero = genero;
         return this;
     }
@@ -52,7 +52,7 @@ public class CancionesDTO {
         return fecha_lanzamiento;
     }
 
-    public CancionesDTO setFecha_lanzamiento(LocalDate fecha_lanzamiento) {
+    public CancionDTO setFecha_lanzamiento(LocalDate fecha_lanzamiento) {
         this.fecha_lanzamiento = fecha_lanzamiento;
         return this;
     }
@@ -61,7 +61,7 @@ public class CancionesDTO {
         return id_artista;
     }
 
-    public CancionesDTO setId_artista(int id_artista) {
+    public CancionDTO setId_artista(int id_artista) {
         this.id_artista = id_artista;
         return this;
     }

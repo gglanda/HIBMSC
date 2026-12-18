@@ -1,63 +1,82 @@
 package entities;
-@jakarta.persistence.Entity
-@jakarta.persistence.Table(name = "canciones")
-public class Cancione {
-@jakarta.persistence.Id
-@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
-@jakarta.persistence.Column(name = "id_cancion", nullable = false)
-private java.lang.Integer id;
 
-@jakarta.persistence.Column(name = "titulo", nullable = false, length = 150)
-private java.lang.String titulo;
+import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
-@jakarta.persistence.Column(name = "duracion_segundos", nullable = false)
-private java.lang.Integer duracionSegundos;
+import java.time.LocalDate;
 
-@jakarta.persistence.Column(name = "genero", length = 50)
-private java.lang.String genero;
+@Entity
+@Table(name = "canciones")
+public class Canciones {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_cancion", nullable = false)
+    private Integer id;
 
-@jakarta.persistence.Column(name = "fecha_lanzamiento")
-private java.time.LocalDate fechaLanzamiento;
+    @Column(name = "titulo", nullable = false, length = 150)
+    private String titulo;
 
-@jakarta.persistence.ManyToOne(fetch = jakarta.persistence.FetchType.LAZY, optional = false)
-@org.hibernate.annotations.OnDelete(action = org.hibernate.annotations.OnDeleteAction.CASCADE)
-@jakarta.persistence.JoinColumn(name = "id_artista", nullable = false)
-private entities.Artista idArtista;
+    @Column(name = "duracion_segundos", nullable = false)
+    private Integer duracionSegundos;
 
-public java.lang.Integer getId() {
-  return id;
-}public void setId(java.lang.Integer id) {
-  this.id = id;
-}
+    @Column(name = "genero", length = 50)
+    private String genero;
 
-public java.lang.String getTitulo() {
-  return titulo;
-}public void setTitulo(java.lang.String titulo) {
-  this.titulo = titulo;
-}
+    @Column(name = "fecha_lanzamiento")
+    private LocalDate fechaLanzamiento;
 
-public java.lang.Integer getDuracionSegundos() {
-  return duracionSegundos;
-}public void setDuracionSegundos(java.lang.Integer duracionSegundos) {
-  this.duracionSegundos = duracionSegundos;
-}
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "id_artista", nullable = false)
+    private Artistas idArtista;
 
-public java.lang.String getGenero() {
-  return genero;
-}public void setGenero(java.lang.String genero) {
-  this.genero = genero;
-}
+    public Integer getId() {
+        return id;
+    }
 
-public java.time.LocalDate getFechaLanzamiento() {
-  return fechaLanzamiento;
-}public void setFechaLanzamiento(java.time.LocalDate fechaLanzamiento) {
-  this.fechaLanzamiento = fechaLanzamiento;
-}
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-public entities.Artista getIdArtista() {
-  return idArtista;
-}public void setIdArtista(entities.Artista idArtista) {
-  this.idArtista = idArtista;
-}
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public Integer getDuracionSegundos() {
+        return duracionSegundos;
+    }
+
+    public void setDuracionSegundos(Integer duracionSegundos) {
+        this.duracionSegundos = duracionSegundos;
+    }
+
+    public String getGenero() {
+        return genero;
+    }
+
+    public void setGenero(String genero) {
+        this.genero = genero;
+    }
+
+    public LocalDate getFechaLanzamiento() {
+        return fechaLanzamiento;
+    }
+
+    public void setFechaLanzamiento(LocalDate fechaLanzamiento) {
+        this.fechaLanzamiento = fechaLanzamiento;
+    }
+
+    public Artistas getIdArtista() {
+        return idArtista;
+    }
+
+    public void setIdArtista(Artistas idArtista) {
+        this.idArtista = idArtista;
+    }
 
 }

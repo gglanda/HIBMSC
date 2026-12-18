@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<usuario id="101">
+    <nombre>Ana García</nombre>
+    <edad>28</edad>
+    <activo>true</activo>
+</usuario>

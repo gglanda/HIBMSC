@@ -7,7 +7,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "artistas")
-public class Artista {
+public class Artistas {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_artista", nullable = false)

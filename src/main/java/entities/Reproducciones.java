@@ -9,7 +9,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "reproducciones")
-public class Reproduccione {
+public class Reproducciones {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_reproduccion", nullable = false)
@@ -18,7 +18,7 @@ public class Reproduccione {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "id_oyente", nullable = false)
-    private Oyente idOyente;
+    private Oyentes idOyente;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -37,11 +37,11 @@ public class Reproduccione {
         this.id = id;
     }
 
-    public Oyente getIdOyente() {
+    public Oyentes getIdOyente() {
         return idOyente;
     }
 
-    public void setIdOyente(Oyente idOyente) {
+    public void setIdOyente(Oyentes idOyente) {
         this.idOyente = idOyente;
     }
 
