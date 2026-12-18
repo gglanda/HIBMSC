@@ -72,10 +72,8 @@ public class ArtistasRepositorio {
             if (tx.isActive()) {
                 tx.rollback();
             }
-            throw e;
-        } finally {
-            em.close();
         }
+        em.close();
         return insertOK;
     }
 
@@ -102,10 +100,8 @@ public class ArtistasRepositorio {
             if (tx.isActive()) {
                 tx.rollback();
             }
-            throw e;
-        } finally {
-            em.close();
         }
+        em.close();
         return updateOK;
     }
 
@@ -125,17 +121,15 @@ public class ArtistasRepositorio {
                 em.remove(artistas);
                 tx.commit();
                 borradoOK = true;
+
             } else {
+                //si va mal lo echo atrás
                 tx.rollback();
             }
         } catch (Exception e) {
-            if (tx.isActive()) {
-                tx.rollback();
-            }
-            throw e;
-        } finally {
-            em.close();
+
         }
+        em.close();
         return borradoOK;
     }
 

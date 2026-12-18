@@ -13,12 +13,13 @@ public class ArtistasServices {
     ArtistasRepositorio artistaRepositorio = new ArtistasRepositorio();
 
     public List<Canciones> getCancionesPorArtista(Artistas artista) {
+        List<Canciones>  cancionesList=null;
+
         try {
-            List<Canciones> cancionesList =  artistaRepositorio.getCancionesPorArtista(artista);
-            return cancionesList;
+            cancionesList =  artistaRepositorio.getCancionesPorArtista(artista);
         } catch (Exception e) {
-            throw new RuntimeException(e);
         }
+        return cancionesList;
     }
 
     public List<String> codArtistas() throws Exception{
@@ -27,27 +28,31 @@ public class ArtistasServices {
     }
 
     public Artistas selectArtistaPorId(Integer id) {
+        Artistas ArtistasAux =null;
         try {
-            return artistaRepositorio.selectArtistaPorId(id);
+            ArtistasAux = artistaRepositorio.selectArtistaPorId(id);
         } catch (Exception e) {
-            throw new RuntimeException(e);
         }
+        return ArtistasAux;
     }
 
     public boolean insertarArtista(ArtistaDTO artistaDTO) {
+        Boolean ArtistaOK =false;
         try {
-            return artistaRepositorio.insertarArtistaDAO(artistaDTO);
+            ArtistaOK = artistaRepositorio.insertarArtistaDAO(artistaDTO);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+
         }
+        return ArtistaOK;
     }
 
     public boolean updateArtista(ArtistaDTO artistaDTO) {
+        Boolean ArtistaOK =false;
         try {
-            return artistaRepositorio.updateArtistaDAO(artistaDTO);
+            ArtistaOK = artistaRepositorio.updateArtistaDAO(artistaDTO);
         } catch (Exception e) {
-            throw new RuntimeException(e);
         }
+        return ArtistaOK;
     }
 
     public boolean borrarArtista(ArtistaDTO artistaDTO) {

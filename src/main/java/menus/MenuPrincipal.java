@@ -44,6 +44,7 @@ public class MenuPrincipal {
         switch (opcion) {
             case "0" -> salir = true;
             case "1" -> {
+                listaArtistas();
                 String nombreArtista= userMethods.requestString("Introduce el nombre del artista: ");
                 try {
                     Artistas artista = artistasRepositorio.selectArtistaPorNombre(nombreArtista);
