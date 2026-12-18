@@ -28,9 +28,7 @@ public class MenuPrincipal {
             System.out.println("0. Salir");
             opcion = this.pideOpcion();
             this.procesaOpcion(opcion);
-            if (!salir && !opcion.equals("5")) {
-                this.listaArtistas();
-            }
+
         } while (!salir);
     }
 
@@ -49,7 +47,7 @@ public class MenuPrincipal {
                 try {
                     Artistas artista = artistasRepositorio.selectArtistaPorNombre(nombreArtista);
                     if (artista == null) {
-                        userMethods.myPrinter("No existe ningun artista con ese nombre.");
+                        userMethods.myPrinter("** No existe ningun artista con ese nombre. **");
                     } else {
                         List<Canciones> canciones =  artistaServices.getCancionesPorArtista(artista);
 
@@ -60,11 +58,11 @@ public class MenuPrincipal {
                     }
 
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+
                 }
             }
             case "2" -> {
-                Integer idArtista = this.pideIdArtista(userMethods);
+                Integer idArtista = this.pideIdArtista();
                 if (idArtista != null) {
                     ArtistaDTO artistaDTO = new ArtistaDTO();
                     artistaDTO.setId_artista(idArtista);
@@ -72,11 +70,13 @@ public class MenuPrincipal {
                     artistaDTO.setPais(userMethods.requestString("Introduce el nuevo pais del artista: "));
 
                     if (artistaServices.updateArtista(artistaDTO)) {
-                        userMethods.myPrinter("Artista modificado correctamente.");
+                        userMethods.myPrinter("** Artista modificado correctamente.**");
+                        this.listaArtistas();
                     } else {
-                        userMethods.myPrinter("No se ha podido modificar el artista.");
+                        userMethods.myPrinter("** No se ha podido modificar el artista. **");
                     }
                 }
+
             }
             case "3" -> {
                 ArtistaDTO artistaDTO = new ArtistaDTO();
@@ -84,13 +84,13 @@ public class MenuPrincipal {
                 artistaDTO.setPais(userMethods.requestString("Introduce el pais del artista: "));
 
                 if (artistaServices.insertarArtista(artistaDTO)) {
-                    userMethods.myPrinter("Artista insertado correctamente.");
+                    userMethods.myPrinter("** Artista insertado correctamente. **");
                 } else {
-                    userMethods.myPrinter("No se ha podido insertar el artista.");
+                    userMethods.myPrinter("** No se ha podido insertar el artista.**");
                 }
             }
             case "4" -> {
-                Integer idArtista = this.pideIdArtista(userMethods);
+                Integer idArtista = this.pideIdArtista();
                 if (idArtista != null) {
                     String respuesta = userMethods.requestString("Se borraran el artista y todas sus canciones. Continuar? (S/N): ");
                     if (respuesta.equalsIgnoreCase("S")) {
@@ -98,12 +98,14 @@ public class MenuPrincipal {
                         artistaDTO.setId_artista(idArtista);
 
                         if (artistaServices.borrarArtista(artistaDTO)) {
-                            userMethods.myPrinter("Artista borrado correctamente junto con sus canciones.");
+
+                            userMethods.myPrinter("** Artista borrado correctamente junto con sus canciones.**");
+                            this.listaArtistas();
                         } else {
-                            userMethods.myPrinter("No se ha podido borrar el artista.");
+                            userMethods.myPrinter("** No se ha podido borrar el artista. **");
                         }
                     } else {
-                        userMethods.myPrinter("Operacion cancelada.");
+                        userMethods.myPrinter("** Operacion cancelada. **");
                     }
                 }
             }
@@ -129,40 +131,40 @@ public class MenuPrincipal {
                 }
             }
         } catch (Exception e) {
-            throw new RuntimeException(e);
+
         }
     }
 
-    private Integer pideIdArtista(UserMethods userMethods) {
+    private Integer pideIdArtista() {
+        UserMethods userMethods = new UserMethods();
+        Integer idArtistaAux = null;
         try {
             List<String> artistas = artistaServices.codArtistas();
             if (artistas.isEmpty()) {
                 userMethods.myPrinter("No hay artistas disponibles.");
-                return null;
+
             }
 
             userMethods.myPrinter("Selecciona uno de los siguientes artistas: ");
-            for (String artista : artistas) {
-                userMethods.myPrinter(artista);
-            }
-
-            Integer idArtista = null;
-            while (idArtista == null) {
+            this.listaArtistas();
+            Integer idArt = null;
+            while (idArt == null) {
                 String idTexto = userMethods.requestString("Introduce el id del artista: ");
                 try {
                     Integer id = Integer.valueOf(idTexto);
                     if (artistaServices.selectArtistaPorId(id) == null) {
                         userMethods.myPrinter("No existe un artista con ese id.");
                     } else {
-                        idArtista = id;
+                        idArt = id;
                     }
-                } catch (NumberFormatException e) {
+                } catch (Exception e) {
                     userMethods.myPrinter("El id debe ser un numero.");
                 }
             }
-            return idArtista;
+            idArtistaAux=idArt;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+
         }
+        return idArtistaAux;
     }
 }
